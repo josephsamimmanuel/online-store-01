@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ebookix — Premium Digital Bookstore &amp; Enterprise SaaS Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- ═══ GLOBAL SITE HEADER ═══ -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <button class="brand" data-link="#/home" aria-label="Ebookix Homepage">Ebookix</button>
+
+        <nav class="header-nav" id="mainNav" aria-label="Main Navigation">
+          <button data-link="#/home">Home</button>
+          <button data-link="#/search">Browse</button>
+          <button data-link="#/cart">Cart</button>
+          <button data-link="#/wishlist">Wishlist</button>
+          <button data-link="#/library">Library</button>
+          <button data-link="#/account/orders">Orders</button>
+          <button data-link="#/account/profile">Profile</button>
+          <button id="adminNavLink" data-link="#/admin/login">Admin Portal</button>
+        </nav>
+
+        <div class="header-actions">
+          <button id="searchToggle" class="search-toggle" aria-label="Toggle search bar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <button id="themeToggle" class="btn ghost" aria-label="Toggle dark/light theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button id="authButton" class="btn accent sm" data-link="#/login">Login</button>
+          <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="globalSearchBar" class="global-search container">
+        <div class="search-inner">
+          <input id="globalSearchInput" type="text" placeholder="Search by title, author, topic, or ISBN..." />
+          <button id="globalSearchSubmit" class="btn accent sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Search
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══ MAIN APPLICATION VIEW ═══ -->
+    <main class="container">
+      <section id="appAlerts"></section>
+
+      <!-- ═══ HOME SCREEN ═══ -->
+      <section id="homeScreen" class="screen">
+        <article class="hero">
+          <div class="hero-content">
+            <p class="kicker">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Digital Enterprise Bookstore
+            </p>
+            <h1>Discover, Purchase &amp; Read Premium PDF Books</h1>
+            <p class="muted">
+              Curated collection of engineering, business, and productivity bestsellers — instant cloud delivery &amp; DRM-protected PDF downloads.
+            </p>
+            <div class="hero-actions">
+              <button class="btn accent lg" data-link="#/search">
+                Browse Collection
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button class="btn subtle lg" data-link="#/signup">Create Account</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <img
+              class="hero-img hero-img-back"
+              src="https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=400&q=80"
+              alt=""
+              loading="lazy"
+            />
+            <img
+              class="hero-img hero-img-front"
+              src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=500&q=80"
+              alt=""
+              loading="lazy"
+            />
+          </div>
+        </article>
+
+        <article class="section-block">
+          <div class="section-head">
+            <h2>Featured Titles</h2>
+            <button class="btn ghost sm" data-link="#/search">View all</button>
+          </div>
+          <div id="featuredRow" class="scroll-row"></div>
+        </article>
+
+        <article class="section-block">
+          <div class="section-head">
+            <h2>New Releases</h2>
+            <button class="btn ghost sm" data-link="#/search">View all</button>
+          </div>
+          <div id="newReleasesRow" class="scroll-row"></div>
+        </article>
+
+        <article class="section-block">
+          <div class="section-head">
+            <h2>Bestsellers</h2>
+            <button class="btn ghost sm" data-link="#/search">View all</button>
+          </div>
+          <div id="bestsellersRow" class="scroll-row"></div>
+        </article>
+      </section>
+
+      <!-- ═══ BROWSE & SEARCH SCREEN ═══ -->
+      <section id="searchScreen" class="screen hidden">
+        <div class="section-head">
+          <h2>Browse Collection</h2>
+        </div>
+        <form id="filterForm" class="filters panel">
+          <div class="field">
+            <label>Filter by Genre</label>
+            <div id="genreFilterList" class="checkbox-grid"></div>
+          </div>
+          <div class="filter-row">
+            <div class="field">
+              <label for="priceRange">Max Price (INR)</label>
+              <input id="priceRange" type="range" min="99" max="1999" value="1999" />
+              <p id="priceRangeText" class="tiny"></p>
+            </div>
+            <div class="field">
+              <label for="authorFilter">Author</label>
+              <select id="authorFilter">
+                <option value="">All Authors</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ratingFilter">Min Rating</label>
+              <select id="ratingFilter">
+                <option value="0">Any Rating</option>
+                <option value="3">3+ Stars</option>
+                <option value="4">4+ Stars</option>
+                <option value="4.5">4.5+ Stars</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sortFilter">Sort By</label>
+              <select id="sortFilter">
+                <option value="newest">Newest First</option>
+                <option value="popular">Most Popular</option>
+                <option value="priceAsc">Price: Low to High</option>
+                <option value="priceDesc">Price: High to Low</option>
+              </select>
+            </div>
+            <div class="field" style="justify-content: flex-end;">
+              <button class="btn accent" type="submit">Apply Filters</button>
+            </div>
+          </div>
+        </form>
+        <div id="searchResultGrid" class="card-grid"></div>
+      </section>
+
+      <!-- ═══ BOOK DETAIL SCREEN ═══ -->
+      <section id="bookDetailScreen" class="screen hidden">
+        <div id="bookDetailWrap" class="panel"></div>
+        <div class="panel" style="margin-top: var(--space-6);">
+          <h3 style="margin-bottom: var(--space-4);">Sample Preview (First 10 Pages)</h3>
+          <div id="previewPages" class="preview-grid"></div>
+        </div>
+        <div class="panel" style="margin-top: var(--space-6);">
+          <div class="section-head">
+            <h3>Customer Reviews</h3>
+          </div>
+          <form id="reviewForm" class="stack">
+            <div class="field">
+              <label for="reviewRating">Your Rating</label>
+              <select id="reviewRating">
+                <option value="1">1 Star - Disappointed</option>
+                <option value="2">2 Stars - Below Average</option>
+                <option value="3">3 Stars - Good</option>
+                <option value="4">4 Stars - Very Good</option>
+                <option value="5" selected>5 Stars - Excellent</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reviewComment">Comment (optional)</label>
+              <textarea id="reviewComment" rows="3" placeholder="Share your thoughts about key takeaways, code examples, or concepts..."></textarea>
+            </div>
+            <div>
+              <button class="btn accent" type="submit">Submit Review</button>
+            </div>
+            <p id="reviewInlineError" class="error"></p>
+          </form>
+          <div id="reviewList" class="stack" style="margin-top: var(--space-6);"></div>
+        </div>
+      </section>
+
+      <!-- ═══ CART SCREEN ═══ -->
+      <section id="cartScreen" class="screen hidden">
+        <div class="section-head">
+          <div>
+            <h2>Shopping Cart</h2>
+            <p id="cartCount" class="tiny cart-count"></p>
+          </div>
+        </div>
+        <div class="cart-layout">
+          <div id="cartList" class="cart-list"></div>
+          <aside id="cartSummary" class="cart-summary panel hidden">
+            <h3>Order Summary</h3>
+            <div class="cart-summary-row">
+              <span>Subtotal</span>
+              <span id="cartSubtotal">₹0</span>
+            </div>
+            <div class="cart-summary-total">
+              <span>Total Amount</span>
+              <strong id="cartTotal">₹0</strong>
+            </div>
+            <button id="checkoutButton" class="btn accent">
+              Proceed to Checkout
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button class="btn ghost sm" data-link="#/search">Continue Shopping</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ═══ WISHLIST SCREEN ═══ -->
+      <section id="wishlistScreen" class="screen hidden">
+        <div class="section-head">
+          <h2>My Wishlist</h2>
+        </div>
+        <div id="wishlistGrid" class="card-grid"></div>
+      </section>
+
+      <!-- ═══ CHECKOUT SCREEN ═══ -->
+      <section id="checkoutScreen" class="screen hidden">
+        <div class="narrow">
+          <div class="panel" style="text-align: center; padding: var(--space-12) var(--space-8);">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto var(--space-4);"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <h2 style="margin-bottom: var(--space-3);">Secure Checkout</h2>
+            <p class="muted" style="margin-bottom: var(--space-8);">256-bit SSL encrypted payment processing via Razorpay with instant verification.</p>
+            <button id="buyNowButton" class="btn accent lg" style="width: 100%;">Pay Now</button>
+            <p id="checkoutState" class="tiny" style="margin-top: var(--space-4);"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ORDER SUCCESS SCREEN ═══ -->
+      <section id="orderSuccessScreen" class="screen hidden">
+        <div class="narrow">
+          <div class="panel" style="text-align: center; padding: var(--space-12) var(--space-8);">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--success-subtle); border: 1px solid rgba(16, 185, 129, 0.3); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-6);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h2 style="margin-bottom: var(--space-3);">Order Confirmed!</h2>
+            <p class="muted" style="margin-bottom: var(--space-8);">
+              Payment successfully verified. Your digital books are now unlocked and stored in your library.
+            </p>
+            <button class="btn accent lg" data-link="#/library" style="width: 100%;">Go to My Library</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ LIBRARY SCREEN ═══ -->
+      <section id="libraryScreen" class="screen hidden">
+        <div class="section-head">
+          <h2>My Purchased Library</h2>
+        </div>
+        <div id="libraryList" class="stack"></div>
+      </section>
+
+      <!-- ═══ ORDERS SCREEN ═══ -->
+      <section id="ordersScreen" class="screen hidden">
+        <div class="section-head">
+          <h2>Order History</h2>
+        </div>
+        <div id="ordersList" class="stack"></div>
+      </section>
+
+      <!-- ═══ PROFILE SCREEN ═══ -->
+      <section id="profileScreen" class="screen hidden">
+        <!-- Profile Header -->
+        <div class="profile-header panel">
+          <div class="profile-header-bg"></div>
+          <div class="profile-header-content">
+            <div class="profile-avatar-wrap">
+              <img id="profileAvatarPreview" class="profile-avatar-img" src="" alt="Avatar" />
+              <span class="profile-avatar-fallback" id="profileAvatarFallback">?</span>
+            </div>
+            <div class="profile-header-info">
+              <h2 id="profileDisplayName">User</h2>
+              <p class="profile-email tiny" id="profileEmail">user@example.com</p>
+              <div class="profile-badges">
+                <span class="profile-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <span id="profileRole">Buyer</span>
+                </span>
+                <span class="profile-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  Member since <span id="profileJoined">—</span>
+                </span>
+                <span class="profile-badge profile-badge-verified hidden" id="profileVerifiedBadge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  Verified Account
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <span class="profile-stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <strong id="statBooks">0</strong>
+            <span class="profile-stat-label">Books Purchased</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <strong id="statReviews">0</strong>
+            <span class="profile-stat-label">Reviews Written</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+            <strong id="statWishlist">0</strong>
+            <span class="profile-stat-label">In Wishlist</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
+            <strong id="statSpent">₹0</strong>
+            <span class="profile-stat-label">Total Spent</span>
+          </div>
+        </div>
+
+        <!-- Edit Forms -->
+        <div class="auth-grid">
+          <div class="panel">
+            <div class="profile-section-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              <h3>Edit Profile Details</h3>
+            </div>
+            <form id="profileForm" class="stack">
+              <div class="field">
+                <label for="profileName">Display Name</label>
+                <input id="profileName" type="text" placeholder="Your display name" />
+              </div>
+              <div class="field">
+                <label for="profileAvatar">Avatar Image URL</label>
+                <div class="profile-avatar-input-wrap">
+                  <input id="profileAvatar" type="url" placeholder="https://images.unsplash.com/..." />
+                  <img id="profileAvatarMini" class="profile-avatar-mini" src="" alt="" />
+                </div>
+                <p class="tiny" style="margin-top: var(--space-1);">Paste a direct URL to an avatar image</p>
+              </div>
+              <div>
+                <button class="btn accent" type="submit">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  Save Changes
+                </button>
+              </div>
+              <p id="profileInlineError" class="error"></p>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="profile-section-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <h3>Security &amp; Password</h3>
+            </div>
+            <form id="passwordForm" class="stack">
+              <div class="field">
+                <label for="currentPassword">Current Password</label>
+                <input id="currentPassword" type="password" placeholder="Enter current password" />
+              </div>
+              <div class="field">
+                <label for="newPassword">New Password</label>
+                <input id="newPassword" type="password" placeholder="Min 8 characters + 1 number" />
+              </div>
+              <div>
+                <button class="btn subtle" type="submit">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                  Update Password
+                </button>
+              </div>
+              <p id="passwordInlineError" class="error"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ LOGIN SCREEN ═══ -->
+      <section id="loginScreen" class="screen auth-screen hidden">
+        <div class="narrow">
+          <div class="panel auth-panel">
+            <h2>Welcome Back</h2>
+            <p class="tiny auth-sub">Sign in to your Ebookix enterprise account</p>
+            <form id="loginForm" class="stack">
+              <div class="field">
+                <label for="loginEmail">Email Address</label>
+                <input id="loginEmail" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="field">
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" placeholder="Enter your password" required />
+              </div>
+              <button class="btn accent" type="submit">Sign In</button>
+              <div class="auth-divider">
+                <span>or</span>
+              </div>
+              <button id="googleOneTapButton" type="button" class="btn subtle">
+                <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Continue with Google
+              </button>
+              <p id="loginInlineError" class="error"></p>
+            </form>
+            <p class="auth-switch tiny">
+              Don&apos;t have an account?
+              <button type="button" class="auth-switch-link" data-link="#/signup">Create Account</button>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ REGISTER SCREEN ═══ -->
+      <section id="signupScreen" class="screen auth-screen hidden">
+        <div class="narrow">
+          <div class="panel auth-panel">
+            <h2>Create Account</h2>
+            <p class="tiny auth-sub">Join Ebookix to buy, read, and export digital books.</p>
+            <form id="signupForm" class="stack">
+              <div class="field">
+                <label for="signupName">Full Name</label>
+                <input id="signupName" type="text" placeholder="Your full name" required />
+              </div>
+              <div class="field">
+                <label for="signupEmail">Email Address</label>
+                <input id="signupEmail" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="field">
+                <label for="signupPassword">Password</label>
+                <input id="signupPassword" type="password" placeholder="Min 8 chars + 1 number" required />
+              </div>
+              <button class="btn accent" type="submit">Create Account</button>
+              <button id="verifyEmailButton" type="button" class="btn ghost sm">Resend Verification Email</button>
+              <p id="signupInlineError" class="error"></p>
+            </form>
+            <p class="auth-switch tiny">
+              Already have an account?
+              <button type="button" class="auth-switch-link" data-link="#/login">Sign In</button>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ADMIN LOGIN SCREEN ═══ -->
+      <section id="adminLoginScreen" class="screen hidden">
+        <div class="narrow">
+          <div class="panel" style="padding: var(--space-10) var(--space-8);">
+            <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--accent-subtle); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4); color: var(--accent);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h2 style="margin-bottom: var(--space-2); text-align: center;">Admin Portal Login</h2>
+            <p class="tiny" style="text-align: center; margin-bottom: var(--space-8);">Restricted access for store management &amp; operations</p>
+            <form id="adminLoginForm" class="stack">
+              <div class="field">
+                <label for="adminEmail">Admin Email</label>
+                <input id="adminEmail" type="email" placeholder="admin@ebookix.com" required />
+              </div>
+              <div class="field">
+                <label for="adminPassword">Admin Password</label>
+                <input id="adminPassword" type="password" placeholder="Enter admin password" required />
+              </div>
+              <button class="btn accent" type="submit">Sign In as Admin</button>
+              <p id="adminLoginInlineError" class="error"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ADMIN DASHBOARD SCREEN ═══ -->
+      <section id="adminDashboardScreen" class="screen hidden">
+        <div class="section-head">
+          <h2>Store Executive Dashboard</h2>
+        </div>
+        <div id="adminMetricCards" class="metric-grid"></div>
+        <div class="panel" style="margin-top: var(--space-6);">
+          <h3 style="margin-bottom: var(--space-5);">Revenue Trend</h3>
+          <div class="inline" style="margin-bottom: var(--space-5);">
+            <button class="btn subtle sm" data-trend="daily">Daily</button>
+            <button class="btn subtle sm" data-trend="monthly">Monthly</button>
+            <button class="btn subtle sm" data-trend="yearly">Yearly</button>
+          </div>
+          <div id="revenueTrendBars" class="chart-bars"></div>
+        </div>
+        <div class="panel" style="margin-top: var(--space-6);">
+          <h3 style="margin-bottom: var(--space-5);">Top 5 Bestselling Books</h3>
+          <div id="topBooksList" class="stack"></div>
+        </div>
+      </section>
+
+      <!-- ═══ ADMIN BOOKS MANAGEMENT SCREEN ═══ -->
+      <section id="adminBooksScreen" class="screen hidden">
+        <div class="section-head">
+          <h2>Catalog &amp; Book Management</h2>
+        </div>
+        
+        <div class="auth-grid">
+          <div class="panel">
+            <h3 style="margin-bottom: var(--space-5);">Create / Edit Book</h3>
+            <form id="bookForm" class="stack">
+              <div class="field">
+                <label for="bookTitle">Title</label>
+                <input id="bookTitle" type="text" placeholder="Book title" required />
+              </div>
+              <div class="field">
+                <label for="bookAuthor">Author</label>
+                <input id="bookAuthor" type="text" placeholder="Author name" required />
+              </div>
+              <div class="field">
+                <label for="bookDescription">Description</label>
+                <textarea id="bookDescription" rows="3" placeholder="Book description"></textarea>
+              </div>
+              <div class="field">
+                <label for="bookPrice">Price (paise, e.g. 49900 = ₹499)</label>
+                <input id="bookPrice" type="number" min="100" step="1" placeholder="e.g. 49900" required />
+              </div>
+              <div class="field">
+                <label for="bookGenres">Genres</label>
+                <input id="bookGenres" type="text" placeholder="Comma separated, e.g. Technology, Business" />
+              </div>
+              <div class="field">
+                <label for="bookCoverUrl">Cover Image URL</label>
+                <input id="bookCoverUrl" type="url" placeholder="https://images.unsplash.com/..." />
+              </div>
+              <button id="coverUploadButton" class="btn subtle sm" type="button">Upload Cover</button>
+              <div class="field">
+                <label for="bookPdfKey">PDF Cloud R2 Storage Key</label>
+                <input id="bookPdfKey" type="text" placeholder="full/book-id.pdf" />
+              </div>
+              <div class="inline">
+                <button id="generatePutUrlButton" class="btn subtle sm" type="button">Get Upload URL</button>
+                <button id="completePdfUploadButton" class="btn subtle sm" type="button">Confirm Upload</button>
+              </div>
+              <p id="bookUploadState" class="tiny"></p>
+              <button class="btn accent" type="submit">Save Book (Draft)</button>
+              <p id="bookInlineError" class="error"></p>
+            </form>
+          </div>
+          <div class="panel">
+            <h3 style="margin-bottom: var(--space-5);">Genre Management</h3>
+            <form id="genreForm" class="inline-form" style="margin-bottom: var(--space-5);">
+              <input id="genreInput" type="text" placeholder="New genre name" />
+              <button class="btn subtle sm" type="submit">Add Genre</button>
+            </form>
+            <div id="genreManagerList" class="stack"></div>
+          </div>
+        </div>
+        <div id="adminBookList" class="stack panel" style="margin-top: var(--space-6);"></div>
+      </section>
+
+      <!-- ═══ ADMIN ORDERS SCREEN ═══ -->
+      <section id="adminOrdersScreen" class="screen hidden">
+        <div class="section-head">
+          <h2>Order Audit &amp; Fulfillment Management</h2>
+        </div>
+
+        <form id="adminOrderFilterForm" class="filters panel compact">
+          <div class="field">
+            <label for="orderStartDate">From Date</label>
+            <input id="orderStartDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="orderEndDate">To Date</label>
+            <input id="orderEndDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="adminPaymentStatus">Payment Status</label>
+            <select id="adminPaymentStatus">
+              <option value="">All Statuses</option>
+              <option value="paid">Paid</option>
+              <option value="pending">Pending</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+          <div class="field">
+            <button class="btn subtle" type="submit">Filter Orders</button>
+          </div>
+        </form>
+        <div id="adminOrderList" class="stack"></div>
+        <div id="adminOrderDetail" class="panel hidden"></div>
+      </section>
+
+      <!-- ═══ ADMIN USERS SCREEN ═══ -->
+      <section id="adminUsersScreen" class="screen hidden">
+        <div class="section-head">
+          <h2>User Account Management</h2>
+        </div>
+
+        <div id="adminUserList" class="stack"></div>
+        <div id="adminUserHistory" class="panel hidden"></div>
+      </section>
+
+      <!-- ═══ ADMIN ANALYTICS SCREEN ═══ -->
+      <section id="adminAnalyticsScreen" class="screen hidden">
+        <div class="section-head">
+          <h2>Sales &amp; Financial Analytics</h2>
+        </div>
+        <form id="analyticsRangeForm" class="filters panel compact">
+          <div class="field">
+            <label for="analyticsStart">From Date</label>
+            <input id="analyticsStart" type="date" />
+          </div>
+          <div class="field">
+            <label for="analyticsEnd">To Date</label>
+            <input id="analyticsEnd" type="date" />
+          </div>
+          <div class="field">
+            <button class="btn subtle" type="submit">Apply Date Range</button>
+          </div>
+        </form>
+        <div class="auth-grid" style="margin-top: var(--space-6);">
+          <div class="panel">
+            <h3 style="margin-bottom: var(--space-5);">Revenue by Genre</h3>
+            <div id="genreRevenueChart" class="chart-bars"></div>
+          </div>
+          <div class="panel">
+            <h3 style="margin-bottom: var(--space-5);">Revenue by Book Title</h3>
+            <div id="bookRevenueChart" class="chart-bars"></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top: var(--space-6);">
+          <h3 style="margin-bottom: var(--space-5);">Sales Volume Trend</h3>
+          <div id="salesTrendChart" class="chart-bars"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <button class="brand" data-link="#/home">Ebookix</button>
+            <p class="tiny">Premium digital bookstore platform. Curated technology, business, and productivity PDF books with instant cloud access.</p>
+          </div>
+          <div class="footer-links">
+            <h4>Browse Store</h4>
+            <button data-link="#/search">All Books</button>
+            <button data-link="#/search?genres=Technology">Technology</button>
+            <button data-link="#/search?genres=Business">Business</button>
+            <button data-link="#/search?genres=Fiction">Fiction</button>
+          </div>
+          <div class="footer-links">
+            <h4>Account &amp; Access</h4>
+            <button data-link="#/login">Sign In</button>
+            <button data-link="#/signup">Create Account</button>
+            <button data-link="#/library">My Library</button>
+            <button data-link="#/account/orders">Order History</button>
+          </div>
+          <div class="footer-links">
+            <h4>Platform Support</h4>
+            <button>Help Center</button>
+            <button>Contact Support</button>
+            <button>Refund Policy</button>
+            <button>Privacy Policy</button>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="tiny">&copy; 2026 Ebookix Inc. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <button class="tiny">Terms of Service</button>
+            <button class="tiny">Privacy Policy</button>
+            <button class="tiny">Cookie Preferences</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ═══ RAZORPAY PAYMENT MOCK MODAL ═══ -->
+    <div id="razorpayModal" class="modal hidden">
+      <div class="modal-body">
+        <div style="width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--accent-subtle); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-4); color: var(--accent);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <h3>Complete Payment</h3>
+        <p>Secure order payment will be processed via Razorpay Gateway integration.</p>
+        <div class="inline">
+          <button id="razorpayPayButton" class="btn accent">Confirm &amp; Authorize Payment</button>
+          <button id="razorpayCancelButton" class="btn subtle">Cancel Transaction</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ BOOK CARD TEMPLATE ═══ -->
+    <template id="bookCardTemplate">
+      <article class="card">
+        <div class="card-cover">
+          <img alt="Book cover" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3></h3>
+          <p class="card-author"></p>
+          <div class="card-meta">
+            <span class="card-price"></span>
+            <span class="card-rating"></span>
+          </div>
+          <div class="card-actions">
+            <button class="btn accent sm cart-btn">Add to Cart</button>
+            <button class="btn subtle sm detail-btn">View Details</button>
+            <button class="btn icon-btn wish-btn" type="button" aria-label="Add to wishlist">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
