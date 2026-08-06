@@ -49,7 +49,7 @@ M6 epics: local after M1; staging QA after M5
 
 | ID | Title | Depends on | Scope |
 | --- | --- | --- | --- |
-| M1-01 | `[M1] Root workspace + tooling (npm workspaces, tsconfig, nvm, prettier)` | — | Root `package.json` with workspaces; root scripts (`test`, `test:*`, `build`); `.nvmrc` / `.node-version` → `24.14.0`; `.gitignore`, `.editorconfig`, `.prettierrc`; `tsconfig.base.json` strict + path alias roots |
+| M1-01 | `[M1] Root workspace + tooling (npm workspaces, tsconfig, nvm, prettier)` | — | Root `package.json` with workspaces; root scripts (`test`, `test:*`, `build`); `.nvmrc` / `.node-version` → `24.19.0`; `.gitignore`, `.editorconfig`, `.prettierrc`; `tsconfig.base.json` strict + path alias roots |
 | M1-02 | `[M1] Shared package — types + Zod schemas` | M1-01 | `shared/types/` (Book, Order, User, Review); `shared/schemas/` Zod exports; `shared/package.json` workspace entry |
 | M1-03 | `[M1] Server scaffold — Express, /health, env, DB, Jest` | M1-01, M1-02 | Express 5 skeleton (`app.ts`, `server.ts`); `GET /health`; Zod env validation; Mongoose connect util; Jest 30 + ts-jest + coverage thresholds; `mongodb-memory-server` setup; `health.test.ts` |
 | M1-04 | `[M1] Server tests — env validation + shared schema tests` | M1-03 | `env.test.ts` (missing vars rejected); `schemas.test.ts` (valid/invalid book parse) |

@@ -1,0 +1,30 @@
+{
+  "name": "online-store-01",
+  "private": true,
+  "version": "0.0.0",
+  "description": "PDF Digital Bookstore — npm workspaces monorepo",
+  "engines": {
+    "node": "24.19.0"
+  },
+  "workspaces": [
+    "server",
+    "buyer-app",
+    "admin-app",
+    "shared",
+    "tests/e2e"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:server": "npm run test -w server --if-present",
+    "test:buyer": "npm run test -w buyer-app --if-present",
+    "test:admin": "npm run test -w admin-app --if-present",
+    "test:e2e": "npm run test -w e2e --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.9.6",
+    "typescript": "~5.9.3"
+  }
+}

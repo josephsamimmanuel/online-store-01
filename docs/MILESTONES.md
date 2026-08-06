@@ -61,7 +61,7 @@ The monorepo uses native npm workspaces (no Turborepo or Nx in scope for v1). Ty
 
 - `package.json` with `"workspaces": ["server", "buyer-app", "admin-app", "shared", "tests/e2e"]`
 - Root-level scripts: `test`, `test:server`, `test:buyer`, `test:admin`, `test:e2e`, `build`
-- `.nvmrc` / `.node-version` pinned to `24.14.0`
+- `.nvmrc` / `.node-version` pinned to `24.19.0`
 - `.gitignore`, `.editorconfig`, `.prettierrc`
 - `tsconfig.base.json` with strict mode and path alias roots
 

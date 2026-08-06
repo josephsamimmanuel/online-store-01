@@ -193,7 +193,7 @@ A fully self-hosted digital bookstore with no dependency on third-party marketpl
 
 | Technology | Version | Role |
 | --- | --- | --- |
-| Node.js | 24.14.0 (Active LTS) | Backend runtime |
+| Node.js | 24.19.0 (Active LTS) | Backend runtime |
 | Express | 5.2.x | Web framework |
 | MongoDB | 8.0.x (LTS) | Database |
 | Mongoose | 8.x | MongoDB ODM |
