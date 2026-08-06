@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+coverage
+package-lock.json
+*.min.js
+.cursor
+mock ui
+playwright-report
+test-results
